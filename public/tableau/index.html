@@ -3,23 +3,23 @@
 <title>Tableau blanc · Xam Xam Academy</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#0b2548;background:#f1f4f9;font:15px system-ui}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:12px 3vw}header{background:#071d41;color:white;justify-content:space-between}strong{font-size:21px;letter-spacing:-1px}strong span{color:#ffce57}button,input{font:inherit;border:1px solid #cad4e1;background:white;border-radius:10px;padding:9px;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#103567;color:white}button:disabled{opacity:.48}input{padding:0;width:44px;height:39px}input[type=range]{width:80px}label{display:flex;gap:5px;align-items:center}#save{background:#ffce57;border:0;font-weight:bold}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;background:white}main{width:min(96vw,136vh);aspect-ratio:16/10;margin:0 auto;box-shadow:0 8px 24px #10295812}main:fullscreen{width:100vw;height:100vh}p{text-align:center;padding:0 10px;font-size:14px}nav{justify-content:center}
-</style></head><body>
+#entry{width:min(460px,92vw);padding:0 12px;font-size:18px}#add{background:#ffce57}#tools{padding:6px;gap:5px}#tools button{padding:6px 10px}#tip{margin:4px auto 10px}#font{width:75px}button:hover{border-color:#1b5bbe}main{width:min(96vw,116vh)}[hidden]{display:none!important}</style></head><body>
 <header><strong>Xam <span>Xam</span> Academy</strong> Tableau blanc · Sciences</header>
 <nav aria-label="Outils">
-<button id="pen" aria-pressed="true">Stylo</button><label>Encre<input id="color" type="color" value="#0b2c64"></label>
+<button id="text">Texte</button><button id="line">Droite</button><button id="arrow">Flèche</button><button id="circle">Cercle</button><button id="rect">Rectangle</button><button id="pen">Stylo</button><label>Encre<input id="color" type="color" value="#0b2c64"></label>
 <label>Trait<input type="range" id="size" min="2" max="18" value="4"></label>
 <button id="rub" aria-pressed="false">Gomme</button><button id="grid" aria-pressed="true">Quadrillage</button>
 <button id="undo" disabled>Annuler</button><button id="redo" disabled>Rétablir</button>
 <button id="clear">Effacer</button><button id="save">Exporter en PNG</button>
 </nav>
-<main><canvas width="1920" height="1200" aria-label="Surface de dessin"></canvas></main>
+<nav id="tools"><input id="entry" autocomplete="off" placeholder="Clique sur le tableau, tape ici puis Entrée" aria-label="Formule ou texte"><button id="add">Ajouter ↵</button><label>Taille<input id="font" type="range" min="28" max="90" value="48"></label></nav><p id="tip" role="status"></p><main><canvas width="1920" height="1200" aria-label="Surface de dessin"></canvas></main>
 <p>Partage cet onglet pour montrer tes calculs. Exporte le tableau avant de fermer la page.</p>
 <script>
 const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 const ink=document.createElement('canvas');ink.width=canvas.width;ink.height=canvas.height;
 const c=ink.getContext('2d'),strokes=[],future=[];
 let current=null,erase=false,grid=true;
-function draw(){
+function draw(clean=false){
  ctx.fillStyle='white';ctx.fillRect(0,0,1920,1200);
  if(grid){
   ctx.beginPath();ctx.strokeStyle='#dce7f3';ctx.lineWidth=1.4;
@@ -27,17 +27,64 @@ function draw(){
   ctx.stroke();
  }
  ctx.drawImage(ink,0,0);
+ if(!clean&&mode==='text'){ctx.fillStyle='#d07800';ctx.fillRect(...pos,4,+$('font').value)}
+ if(!clean&&anchor){ctx.fillStyle='#e27b00';ctx.beginPath();ctx.arc(...anchor,9,0,Math.PI*2);ctx.fill()}
  $('undo').disabled=!strokes.length;$('redo').disabled=!future.length;
 }
 function stroke(s){
  if(s.clear){c.clearRect(0,0,1920,1200);return}
  c.globalCompositeOperation=s.erase?'destination-out':'source-over';
  c.strokeStyle=s.color;c.lineWidth=s.width;c.lineCap=c.lineJoin='round';
+ c.fillStyle=s.color;
+ if(s.kind==='text'){c.font=s.font+'px Arial';c.textBaseline='top';c.fillText(s.value,...s.points[0],1900);return}
+ if(s.kind){
+ const [[x,y],[u,v]]=s.points;
+ c.beginPath();
+ if(s.kind==='circle')c.arc(x,y,Math.hypot(u-x,v-y),0,Math.PI*2);
+ else if(s.kind==='rect')c.rect(x,y,u-x,v-y);
+ else{c.moveTo(x,y);c.lineTo(u,v);
+ if(s.kind==='arrow'){const a=Math.atan2(v-y,u-x);for(const k of [-.45,.45]){c.moveTo(u,v);c.lineTo(u-28*Math.cos(a+k),v-28*Math.sin(a+k))}}}
+ c.stroke();return}
  c.beginPath();c.moveTo(...s.points[0]);for(const p of s.points)c.lineTo(...p);c.stroke();
 }
 function repaint(){c.clearRect(0,0,1920,1200);strokes.forEach(stroke);draw()}
 function point(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*1920/r.width,(e.clientY-r.top)*1200/r.height]}
+let mode='text',anchor=null,pos=[48,48];
+const modes=['text','line','arrow','circle','rect','pen','rub'];
+function choose(m){
+ mode=m;anchor=null;erase=m==='rub';
+ for(const id of modes)$(id).setAttribute('aria-pressed',id===m);
+ $('tools').hidden=m!=='text';
+ $('tip').textContent=m==='text'?'Clique pour placer le curseur. Entrée ajoute la ligne et passe à la suivante.':m==='circle'?'Clique au centre, puis sur le bord.':m==='pen'||erase?'Maintiens le bouton pour tracer ou gommer.':'Clique au départ puis à l’arrivée. Échap annule le premier point.';
+ draw()
+}
+function record(o){strokes.push({...o,color:$('color').value,width:+$('size').value});future.length=0;repaint()}
+const entry=$('entry');
+function add(){
+ const value=entry.value.trim();if(!value)return;
+ const font=+$('font').value;
+ c.font=font+'px Arial';
+ const width=c.measureText(value).width;
+ if(width>1900){$('tip').textContent='Ligne trop longue. Réduis la taille ou coupe la phrase.';return}
+ const x=Math.min(pos[0],1900-width),y=Math.min(pos[1],1180-font);
+ record({kind:'text',font,value,points:[[x,y]]});entry.value='';
+ pos=[x,y+font*1.3];if(pos[1]+font>1190){pos=[48,48];$('tip').textContent='Bas du tableau atteint. Clique sur une zone libre pour continuer.'}
+ draw();entry.focus({preventScroll:true})
+}
+$('add').onclick=add;entry.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)add()};
+$('font').oninput=()=>draw();
+for(const symbol of ['²','³','√','π','Δ','θ','α','×','÷','±','→','≈','≤','≥','½','₀','₁','₂','₃','₄','⁻','¹','∞']){
+ const b=document.createElement('button');b.textContent=symbol;
+ b.onclick=()=>{entry.setRangeText(symbol,entry.selectionStart,entry.selectionEnd,'end');entry.focus({preventScroll:true})};$('tools').append(b)
+}
+for(const id of modes)$(id).onclick=()=>choose(id);
+document.onkeydown=e=>{if(e.key==='Escape'){anchor=null;draw()}if(e.target!==entry&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();$(e.shiftKey?'redo':'undo').click()}};
 canvas.onpointerdown=e=>{
+ if(e.button!==0||!e.isPrimary)return;
+ if(mode==='text'){e.preventDefault();pos=point(e);draw();entry.focus({preventScroll:true});return}
+ if(!erase&&mode!=='pen'){
+ if(!anchor){anchor=point(e);draw()}else{const from=anchor;anchor=null;record({kind:mode,points:[from,point(e)]})}return
+ }
  if(current||!e.isPrimary)return;
  canvas.setPointerCapture(e.pointerId);
  current={id:e.pointerId,erase,width:erase?40:Number($('size').value),color:$('color').value,points:[point(e)]};
@@ -48,12 +95,11 @@ canvas.onpointermove=e=>{
  const p=point(e);stroke({...current,points:[current.points.at(-1),p]});current.points.push(p);draw()
 };
 canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>{if(current?.id===e.pointerId)current=null};
-function tool(v){erase=v;$('pen').setAttribute('aria-pressed',!v);$('rub').setAttribute('aria-pressed',v)}
-$('rub').onclick=()=>tool(true);$('pen').onclick=$('color').oninput=()=>tool(false);
+choose('text');
 $('grid').onclick=()=>{$('grid').setAttribute('aria-pressed',grid=!grid);draw()};
 $('undo').onclick=()=>{if(strokes.length)future.push(strokes.pop());repaint()};
 $('redo').onclick=()=>{if(future.length)strokes.push(future.pop());repaint()};
-$('clear').onclick=()=>{if(strokes.length){future.length=0;strokes.push({clear:true});repaint()}};
-$('save').onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL();a.download='Xam-Xam-Tableau.png';a.click()};
+$('clear').onclick=()=>{anchor=null;pos=[48,48];draw();if(strokes.length){future.length=0;strokes.push({clear:true});repaint()}};
+$('save').onclick=()=>{const a=document.createElement('a');draw(true);a.href=canvas.toDataURL();draw();a.download='Xam-Xam-Tableau.png';a.click()};
 draw();
 </script></body></html>

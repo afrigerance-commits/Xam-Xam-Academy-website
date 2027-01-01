@@ -14,9 +14,9 @@ const chapters = catalog.map(({id,title,subject,level,series,href}) => ({
 <section class="container student" data-student data-chapters={JSON.stringify(chapters)}>
   <div class="st-head">
     <div><p class="st-label">Xam Xam Academy · Espace élève</p><h1>Mes révisions</h1></div>
-    <div class="st-actions"><a href="/ressources/">Tous les cours</a><a href="/progression/">Mes résultats →</a></div>
+    <div class="st-actions"><a class="st-btn" href="/live/">Classe en direct</a><a href="/ressources/">Tous les cours</a><a href="/progression/">Mes résultats →</a></div>
   </div>
-  <details id="account" hidden>
+  <p id="waiting">Connexion en cours de vérification…</p><details id="account" hidden>
     <summary id="accountLabel">Connexion élève</summary>
     <form id="sign">
       <label id="mailField">Adresse e-mail<input type="email" id="mail" autocomplete="email" required /></label>

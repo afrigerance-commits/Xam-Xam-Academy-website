@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tableau blanc · Xam Xam Academy</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#0b2548;background:#f1f4f9;font:15px system-ui}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:12px 3vw}header{background:#071d41;color:white;justify-content:space-between}strong{font-size:21px;letter-spacing:-1px}strong span{color:#ffce57}button,input{font:inherit;border:1px solid #cad4e1;background:white;border-radius:10px;padding:9px;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#103567;color:white}button:disabled{opacity:.48}input{padding:0;width:44px;height:39px}input[type=range]{width:80px}label{display:flex;gap:5px;align-items:center}#save{background:#ffce57;border:0;font-weight:bold}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair;background:white}main{width:min(96vw,136vh);aspect-ratio:16/10;margin:0 auto;box-shadow:0 8px 24px #10295812}main:fullscreen{width:100vw;height:100vh}p{text-align:center;padding:0 10px;font-size:14px}nav{justify-content:center}
+</style></head><body>
+<header><strong>Xam <span>Xam</span> Academy</strong> Tableau blanc · Sciences</header>
+<nav aria-label="Outils">
+<button id="pen" aria-pressed="true">Stylo</button><label>Encre<input id="color" type="color" value="#0b2c64"></label>
+<label>Trait<input type="range" id="size" min="2" max="18" value="4"></label>
+<button id="rub" aria-pressed="false">Gomme</button><button id="grid" aria-pressed="true">Quadrillage</button>
+<button id="undo" disabled>Annuler</button><button id="redo" disabled>Rétablir</button>
+<button id="clear">Effacer</button><button id="save">Exporter en PNG</button>
+</nav>
+<main><canvas width="1920" height="1200" aria-label="Surface de dessin"></canvas></main>
+<p>Partage cet onglet pour montrer tes calculs. Exporte le tableau avant de fermer la page.</p>
+<script>
+const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const ink=document.createElement('canvas');ink.width=canvas.width;ink.height=canvas.height;
+const c=ink.getContext('2d'),strokes=[],future=[];
+let current=null,erase=false,grid=true;
+function draw(){
+ ctx.fillStyle='white';ctx.fillRect(0,0,1920,1200);
+ if(grid){
+  ctx.beginPath();ctx.strokeStyle='#dce7f3';ctx.lineWidth=1.4;
+  for(let i=0;i<=1920;i+=48){ctx.moveTo(i,0);ctx.lineTo(i,1200);ctx.moveTo(0,i);ctx.lineTo(1920,i)}
+  ctx.stroke();
+ }
+ ctx.drawImage(ink,0,0);
+ $('undo').disabled=!strokes.length;$('redo').disabled=!future.length;
+}
+function stroke(s){
+ if(s.clear){c.clearRect(0,0,1920,1200);return}
+ c.globalCompositeOperation=s.erase?'destination-out':'source-over';
+ c.strokeStyle=s.color;c.lineWidth=s.width;c.lineCap=c.lineJoin='round';
+ c.beginPath();c.moveTo(...s.points[0]);for(const p of s.points)c.lineTo(...p);c.stroke();
+}
+function repaint(){c.clearRect(0,0,1920,1200);strokes.forEach(stroke);draw()}
+function point(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*1920/r.width,(e.clientY-r.top)*1200/r.height]}
+canvas.onpointerdown=e=>{
+ if(current||!e.isPrimary)return;
+ canvas.setPointerCapture(e.pointerId);
+ current={id:e.pointerId,erase,width:erase?40:Number($('size').value),color:$('color').value,points:[point(e)]};
+ strokes.push(current);future.length=0;stroke(current);draw()
+};
+canvas.onpointermove=e=>{
+ if(current?.id!==e.pointerId)return;
+ const p=point(e);stroke({...current,points:[current.points.at(-1),p]});current.points.push(p);draw()
+};
+canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>{if(current?.id===e.pointerId)current=null};
+function tool(v){erase=v;$('pen').setAttribute('aria-pressed',!v);$('rub').setAttribute('aria-pressed',v)}
+$('rub').onclick=()=>tool(true);$('pen').onclick=$('color').oninput=()=>tool(false);
+$('grid').onclick=()=>{$('grid').setAttribute('aria-pressed',grid=!grid);draw()};
+$('undo').onclick=()=>{if(strokes.length)future.push(strokes.pop());repaint()};
+$('redo').onclick=()=>{if(future.length)strokes.push(future.pop());repaint()};
+$('clear').onclick=()=>{if(strokes.length){future.length=0;strokes.push({clear:true});repaint()}};
+$('save').onclick=()=>{const a=document.createElement('a');a.href=canvas.toDataURL();a.download='Xam-Xam-Tableau.png';a.click()};
+draw();
+</script></body></html>

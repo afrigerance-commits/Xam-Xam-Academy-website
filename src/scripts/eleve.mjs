@@ -92,4 +92,4 @@ for(const b of $('filters').querySelectorAll('button'))b.onclick=()=>{
 window.addEventListener('pageshow',render);
 window.addEventListener('storage',e=>{if(!e.key||e.key===STORAGE_KEY)render()});
 render();
-import('./eleve-auth.mjs').then(m=>m.init()).catch(()=>{ $('account').hidden=true });
+import('./eleve-auth.mjs').then(async m=>{await m.init();if($('account').hidden)throw Error()}).catch(()=>{ $('account').hidden=true;$('waiting').textContent='Connexion indisponible. Les révisions restent accessibles sur cet appareil.' });

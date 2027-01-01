@@ -17,7 +17,7 @@ export async function init(){
    pass.autocomplete=reset?'new-password':'current-password';
    $('enter').textContent=reset?'Enregistrer':'Se connecter';
    box.hidden=false;
-   if(reset||callback)box.open=true;
+   $('waiting').hidden=true;if(reset||callback||location.hash==='#account')box.open=true;
  }
  async function run(action){
    if(box.getAttribute('aria-busy')==='true')return;

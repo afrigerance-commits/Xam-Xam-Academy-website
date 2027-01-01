@@ -85,6 +85,11 @@ const messageQuestion = "Bonjour Xam Xam Academy, j'ai une question.";
 
   {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   <slot name="head" />
+  <script is:inline>
+    if (location.pathname === '/' && /^#(confirmation|recovery)_token=/.test(location.hash)) {
+      location.replace('/espace-eleve/' + location.hash);
+    }
+  </script>
 </head>
 
 <body>

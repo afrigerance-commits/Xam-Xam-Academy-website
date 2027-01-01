@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout titre="Xam Xam Live" description="Retrouve les séances en direct de ta classe." actif="eleve" noindex>
+<link rel="stylesheet" href="/assets/css/eleve.css"/>
+<section class="container student">
+  <div class="st-head">
+    <div><p class="st-label">Xam Xam Live · Dakar</p><h1>Ma classe en direct</h1></div>
+    <a href="/espace-eleve/">Mon espace →</a>
+  </div>
+  <div id="call" hidden>
+    <div id="screen"></div>
+    <div class="st-actions"><button id="exit">Quitter la salle</button><a href="/tableau/" target="_blank" rel="noopener">Ouvrir le tableau ↗</a></div>
+  </div>
+  <div id="lobby">
+    <div class="st-grid">
+      <div class="st-feature">
+        <p class="st-label" id="role">Salle privée</p>
+        <h2 id="headline">Prépare ta séance</h2>
+        <p id="intro">Connecte-toi depuis ton espace pour retrouver les cours auxquels ton professeur t’a inscrit.</p>
+        <div class="st-actions">
+          <a id="signin" class="st-btn" href="/espace-eleve/#account">Accéder à mon compte</a>
+          <button id="refresh" class="st-btn" hidden>Actualiser</button>
+          <a href="/tableau/" target="_blank" rel="noopener">Tableau blanc ↗</a>
+        </div>
+      </div>
+      <aside class="st-week">
+        <p class="st-label">Avant le cours</p>
+        <h2>Son et caméra</h2>
+        <p>Prévois des écouteurs. Tu peux suivre le cours sans activer ta caméra.</p>
+        <button id="test">Tester mon matériel</button>
+        <video id="preview" muted playsinline autoplay hidden></video>
+        <p id="device" role="status"></p>
+      </aside>
+    </div>
+    <details hidden id="planner">
+      <summary>Programmer une séance</summary>
+      <form id="schedule">
+        <label>Intitulé<input id="topic" required maxlength="100" placeholder="1re S2 · Énergie cinétique"/></label>
+        <label>Début à Dakar<input id="date" required type="datetime-local"/></label>
+        <label>Durée<select id="duration">{[30,60,90,120].map(n=><option value={n} selected={n===120}>{n} min</option>)}</select></label>
+        <label class="roster">Identifiants des élèves, séparés par des espaces ou des virgules<textarea id="ids" required rows="3" maxlength="5000"></textarea></label>
+        <button class="st-btn">Enregistrer la séance</button>
+      </form>
+    </details>
+    <h2 id="planning" hidden>Mes séances · heure de Dakar</h2>
+    <ul id="sessions"></ul>
+  </div>
+  <p role="status" id="message"></p>
+  <p class="note">Le test reste sur ton appareil. La visioconférence utilise Daily. Pour montrer tes calculs, ouvre le tableau blanc puis partage son onglet depuis la salle.</p>
+</section>
+</BaseLayout>
+<style>
+.student #screen{height:clamp(360px,70vh,850px);background:#071e43;border-radius:18px;overflow:hidden;margin-bottom:14px}
+.student video{width:100%;max-width:320px;border-radius:12px}
+.student .roster{width:100%}
+.student textarea{font:inherit;padding:12px;border:1px solid #b8c7d8;border-radius:12px;width:100%}
+.student #message{font-weight:700;margin-block:18px}
+.student .note{font-size:.9rem;color:#48607b;line-height:1.6}
+.student #intro{overflow-wrap:anywhere}
+.student button:disabled{opacity:.65;cursor:default}
+.student .st-week{min-width:0}
+</style>
+<script>import '../scripts/live.mjs';</script>

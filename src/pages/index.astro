@@ -3,6 +3,8 @@
    PAGE D'ACCUEIL
    Les textes se modifient directement dans le HTML ci-dessous.
    ===================================================================== */
+import quizCatalog from '../lib/quizzes/catalog.json';
+const xpBank = JSON.stringify(quizCatalog.map(({level,subject,title,href})=>({level,subject,title,href}))).replace(/</g,'\\u003c');
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ScienceHero from '../components/ScienceHero.astro';
 import Illustration from '../components/Illustration.astro';
@@ -10,7 +12,7 @@ import DerniersAjouts from '../components/DerniersAjouts.astro';
 import { YOUTUBE_URL } from '../lib/constantes';
 
 const description =
-  'Cours de Maths et Physique-Chimie en ligne au Sénégal : collège, lycée, exercices corrigés et préparation BFEM/Bac. Dès 5 000 FCFA/mois/matière.';
+  'Cours de Maths et Physique-Chimie en ligne au Sénégal : collège, lycée, exercices corrigés et préparation BFEM/Bac. 2 500 FCFA par mois et par matière.';
 
 // Données structurées (compréhension du site par Google)
 const jsonLd = {
@@ -39,40 +41,119 @@ const jsonLd = {
 <BaseLayout description={description} accueil={true} jsonLd={jsonLd}>
 
 
-  <section class="online-launch" aria-labelledby="online-launch-title">
-    <div class="container online-launch__inner">
-      <div class="online-launch__copy">
-        <p class="online-launch__label"><span aria-hidden="true"></span> Inscriptions ouvertes <span class="online-launch__date">Dès le 7 octobre 2026</span></p>
-        <h2 id="online-launch-title">Votre prochain déclic <em>commence en ligne.</em></h2>
-        <p class="online-launch__subjects">Maths &amp; Physique-Chimie <span>Collège · Lycée</span></p>
-      </div>
-      <div class="online-launch__price"><strong>5 000</strong><div>FCFA<span>/ mois / matière</span></div></div>
-      <div class="online-launch__action">
-        <a class="online-launch__cta" href="https://wa.me/221711715359?text=Bonjour%20Xam%20Xam%20Academy%2C%20je%20souhaite%20m%E2%80%99inscrire%20aux%20cours%20en%20ligne.%0AClasse%20%3A%20%0AMati%C3%A8re(s)%20%3A%20%0ADisponibilit%C3%A9s%20%3A%20" target="_blank" rel="noopener">Je m’inscris <span aria-hidden="true">↗</span><span class="sr-only"> sur WhatsApp (nouvel onglet)</span></a>
-        <a class="online-launch__phone" href="tel:+221711715359">71 171 53 59</a>
-      </div>
-    </div>
-    <div class="container"><details class="online-launch__details"><summary>Le programme en bref</summary><p>Cours, exercices et corrigés · Deux séances de 2 heures par semaine et par matière. Horaires confirmés selon la classe. <a href="/cours-en-ligne/">Découvrir les cours de Maths et Physique-Chimie en ligne</a>.</p></details></div>
-  </section>
-
   <section class="premium-hero" id="accueil" aria-labelledby="hero-title">
     <div class="container premium-hero__grid">
       <div class="premium-hero__content">
-        <p class="premium-label rise"><span></span> Comprendre. Progresser. Réussir.</p>
-        <h1 class="premium-title rise" id="hero-title" data-delay="1">Les sciences,<br>enfin à votre<br><em>portée.</em></h1>
-        <p class="premium-description rise" data-delay="2">Des cours de Maths et Physique-Chimie au Sénégal, des exercices corrigés et un accompagnement pour progresser au collège et au lycée.</p>
-        <div class="premium-actions rise" data-delay="3">
-          <a class="btn btn--primary btn--lg" href="/ressources/">Commencer à réviser <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-          <a class="premium-text-link" href="/cours-en-ligne/">Rejoindre les cours en ligne <svg class="icon premium-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <p class="premium-label"><span></span> Dakar · Thiès · En ligne</p>
+        <h1 class="premium-title" id="hero-title">Les sciences,<br>à votre <em>portée.</em></h1>
+        <p class="premium-description">En Maths et en Physique-Chimie, apprenez à résoudre un exercice pas à pas et à expliquer chaque étape.</p>
+        <div class="xx-offer">
+          <p>Cours en ligne</p>
+          <div><strong>2 500 FCFA</strong> par mois et par matière</div>
+          <small>2 séances de 2 h par semaine et par matière</small>
+          <a href="/cours-en-ligne/">Voir le programme et les tarifs →</a>
         </div>
-        <div class="premium-location rise" data-delay="4"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Dakar · Thiès · En ligne</div>
+        <div class="xx-actions">
+          <a href="https://wa.me/221711715359?text=Bonjour%20Xam%20Xam%20Academy%2C%20je%20souhaite%20m%E2%80%99inscrire%20aux%20cours%20en%20ligne.%0AClasse%20%3A%20%0AMati%C3%A8re(s)%20%3A%20%0ADisponibilit%C3%A9s%20%3A%20" target="_blank" rel="noopener">Inscription WhatsApp ↗</a>
+          <a href="#xp-labo">Essayer le laboratoire →</a>
+        </div>
       </div>
-      <div class="premium-visual rise" data-delay="2">
-        <div class="hero-science"><ScienceHero /></div>
-      </div>
+      <div class="premium-visual"><div class="hero-science"><ScienceHero /></div></div>
     </div>
   </section>
-  <div class="premium-band"><div class="container"><span><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Cours &amp; exercices</span><span><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg>Du collège à la Licence</span><span><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Accompagnement personnalisé</span></div></div>
+  <nav class="xp-links" aria-label="Accès rapides">
+ <div class="container">
+ <a href="#xp-quiz"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9l2 2 5-5M8 16h8"/></svg><span>Quiz corrigés<small>Choisir un chapitre</small></span></a>
+ <a href="/espace-eleve/"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8"/></svg><span>Espace élève<small>Suivre mes progrès</small></span></a>
+ <a href="/live/"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4"/></svg><span>Classe en direct<small>Accéder à la salle</small></span></a>
+ <a href="/tableau/"><svg viewBox="0 0 24 24"><path d="M3 3h18v14H3zM12 17v4M8 21h8M6 13l4-4 3 3 5-6"/></svg><span>Studio Pro<small>Ouvrir le tableau</small></span></a>
+ </div>
+</nav>
+<section id="atelier" class="xp container" aria-labelledby="atelier-title">
+ <p class="eyebrow">L’atelier des sciences</p>
+ <h2 id="atelier-title">À toi de jouer.</h2>
+ <div class="xp-panes">
+ <article class="xp-search" id="xp-quiz">
+ <p class="xp-tag">Quiz · Collège et lycée</p>
+ <h3>Trouve ton chapitre</h3>
+ <form id="xp-form" action="/quiz/">
+ <label>Classe<select id="xp-level"><option>4e</option><option selected>3e</option><option value="Seconde">Seconde S</option><option value="Première">Première S2</option><option>Terminale</option></select></label>
+ <label>Matière<select id="xp-subject"></select></label>
+ <label>Chapitre<select id="xp-topic"></select></label>
+ <p id="xp-count" role="status"></p>
+ <button type="submit">Commencer le quiz <span>→</span></button>
+ </form><a href="/quiz/">Tous les quiz corrigés ↗</a>
+ </article>
+ <article class="xp-lab" id="xp-labo">
+ <p class="xp-tag">Laboratoire · Première S2</p>
+ <h3>L’énergie cinétique</h3>
+ <p>Que se passe-t-il si tu doubles la vitesse du ballon ?</p>
+ <div class="xp-scene">
+ <svg viewBox="0 0 480 142" role="img" aria-label="Ballon et vecteur vitesse">
+ <defs>
+ <radialGradient id="xp-orb" cx="30%" cy="22%" r="80%"><stop stop-color="#fff3b9"/><stop offset=".47" stop-color="#ffbd39"/><stop offset="1" stop-color="#bf5905"/></radialGradient>
+ <pattern id="xp-paper" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#a6cdff" stroke-opacity=".16"/></pattern>
+ </defs>
+ <rect width="480" height="142" fill="url(#xp-paper)"/>
+ <path d="M20 116H460" stroke="#88a6c8"/><ellipse cx="83" cy="117" rx="47" ry="5" fill="#03172e"/>
+ <circle cx="80" cy="72" r="43" fill="url(#xp-orb)"/>
+ <path d="M41 53Q84 98 114 46M75 30Q48 85 92 113M40 89Q83 48 119 90" fill="none" stroke="#753601" stroke-width="3" opacity=".65"/>
+ <path id="xp-vec" stroke="#83e8d4" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="146" y="50" id="xp-speed" fill="#b9ffef" font-size="18" font-weight="700"></text>
+ </svg>
+ </div>
+ <div class="xp-sliders">
+ <label>Masse <output id="xp-mass"></output><input id="xp-m" type="range" min="0.1" max="3" step="0.1" value="0.5"/></label>
+ <label>Vitesse <output id="xp-velocity"></output><input id="xp-v" type="range" min="0" max="20" step="1" value="8"/></label>
+ </div>
+ <div class="xp-result"><span>E<sub>c</sub> = ½ × m × v²</span><output id="xp-energy" aria-live="polite">16 J</output></div>
+ <div class="xp-controls"><button type="button" id="xp-double">Doubler la vitesse</button><button type="button" id="xp-reset">Réinitialiser</button></div>
+ <p id="xp-answer" role="status"></p>
+ </article>
+ </div>
+</section>
+<script id="xp-bank" type="application/json" is:inline set:html={xpBank}></script>
+<script is:inline>
+(()=>{
+const xp=id=>document.getElementById('xp-'+id);
+const bank=JSON.parse(xp('bank').textContent);
+const level=xp('level'),subject=xp('subject'),topic=xp('topic');
+function options(){
+ const all=bank.filter(q=>q.level===level.value);
+ const old=subject.value;
+ const subjects=[...new Set(all.map(q=>q.subject))].sort((a,b)=>a.localeCompare(b,'fr'));
+ subject.replaceChildren(...subjects.map(s=>new Option(s,s)));
+ subject.value=subjects.includes(old)?old:'Physique';
+ chapters();
+}
+function chapters(){
+ const list=bank.filter(q=>q.level===level.value&&q.subject===subject.value).sort((a,b)=>a.title.localeCompare(b.title,'fr'));
+ topic.replaceChildren(...list.map(q=>new Option(q.title,q.href)));
+ xp('count').textContent=list.length+' chapitre'+(list.length>1?'s':'')+' · Correction automatique';
+}
+level.onchange=options;subject.onchange=chapters;options();
+xp('form').onsubmit=e=>{e.preventDefault();if(topic.value)location.assign(topic.value)};
+const mass=xp('m'),velocity=xp('v');
+const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
+function simulate(){
+ const m=Number(mass.value),v=Number(velocity.value),x=80+18*v;
+ xp('mass').textContent=fmt(m)+' kg';
+ xp('speed').textContent=xp('velocity').textContent=v+' m/s';
+ xp('energy').textContent=fmt(m*v*v/2)+' J';
+ xp('vec').setAttribute('d',v?'M80 72H'+x+'l-12 -8m12 8l-12 8':'');
+ xp('double').disabled=v===0||v>10;
+ xp('answer').textContent=v===0?'Au repos, le ballon a une énergie cinétique nulle.':v>10?'Choisis une vitesse de 10 m/s ou moins pour la doubler.':'';
+}
+mass.oninput=velocity.oninput=simulate;
+xp('reset').onclick=()=>{mass.value='0.5';velocity.value='8';simulate()};
+xp('double').onclick=()=>{
+ const before=xp('energy').textContent;
+ velocity.value=String(Number(velocity.value)*2);simulate();
+ xp('answer').textContent='De '+before+' à '+xp('energy').textContent+' : à masse constante, l’énergie est multipliée par 4.';
+};
+simulate();
+})();
+</script>
 
   <!-- =================================================================
        NOS COURS
@@ -82,7 +163,7 @@ const jsonLd = {
       <div class="section-head reveal">
         <p class="eyebrow">Nos cours</p>
         <h2 class="section-title" id="cours-title">À chaque élève,<br>sa façon de progresser.</h2>
-        <p class="section-lead">Trois formats complémentaires pour comprendre, s’entraîner et progresser en Physique-Chimie.</p>
+        <p class="section-lead">À domicile à Dakar ou Thiès, en groupe ou en ligne, choisissez le format qui convient à votre enfant.</p>
       </div>
 
       <div class="grid grid--3">
@@ -320,7 +401,7 @@ const jsonLd = {
 
       <p class="online__note reveal">
         <svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>
-        Les modalités de chaque formule vous sont communiquées sur simple demande via WhatsApp.
+        Cours en ligne à 2 500 FCFA par mois et par matière. Contactez-nous pour connaître les services inclus dans chaque formule.
       </p>
     </div>
   </section>
@@ -525,6 +606,10 @@ const jsonLd = {
 
       <div class="faq__list reveal">
         <details class="faq__item" name="faq">
+          <summary>Quel est le tarif des cours en ligne ?</summary>
+          <div class="faq__answer"><p>2 500 FCFA par mois et par matière, soit 5 000 FCFA pour les Maths et la Physique-Chimie ensemble. Chaque matière comprend deux séances de deux heures par semaine.</p></div>
+        </details>
+        <details class="faq__item" name="faq">
           <summary>Où sont proposés les cours à domicile&nbsp;?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
           <div class="faq__answer"><p>Dakar et Thiès.</p></div>
         </details>
@@ -666,36 +751,74 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
-.online-launch{position:relative;isolation:isolate;overflow:hidden;margin-top:max(var(--header-h),86px);padding:1.4rem 0 .65rem;background:linear-gradient(110deg,#fffdf7,#f6edda 65%,#fffaf0);color:#021f4d;border-bottom:1px solid #dfceaa}
-.online-launch::before{content:"";position:absolute;inset:-100% -40%;z-index:-1;background:linear-gradient(110deg,transparent 42%,#fff9 48%,#f9b60318 51%,transparent 57%);transform:translateX(-35%);animation:launch-light 3.8s ease-out both;pointer-events:none}
-.online-launch::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,#f9b603,transparent);transform-origin:left;animation:launch-line 1.1s ease-out both}
-.online-launch__inner{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2.5rem;align-items:center;animation:launch-enter .7s ease-out both}
-.online-launch__label{display:flex;align-items:center;gap:.5rem;font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0 0 .6rem}
-.online-launch__label>span:first-child{width:6px;height:6px;background:#ad7900;border-radius:50%;box-shadow:0 0 0 4px #f9b60320}
-.online-launch__date{border-left:1px solid #d4c6ac;padding-left:.65rem;letter-spacing:.04em}
-.online-launch h2{font-size:clamp(1.25rem,2.1vw,1.85rem);line-height:1.2;letter-spacing:-.035em;margin:0 0 .45rem}
-.online-launch h2 em{font-style:normal;color:#926500}
-.online-launch__subjects{margin:0;font-size:.85rem;font-weight:650}
-.online-launch__subjects span{font-weight:400;margin-left:.7rem;color:#526078}
-.online-launch__price{display:flex;align-items:center;gap:.6rem;border-left:1px solid #dcccae;padding-left:2rem;white-space:nowrap}
-.online-launch__price strong{font-size:clamp(2rem,3vw,2.8rem);letter-spacing:-.055em;line-height:1}
-.online-launch__price div{font-weight:800;font-size:.8rem}
-.online-launch__price span{display:block;font-weight:400;font-size:.7rem;margin-top:.25rem}
-.online-launch__action{text-align:center}
-.online-launch__cta{display:flex;align-items:center;justify-content:center;gap:1.2rem;padding:.85rem 1.3rem;border-radius:8px;background:#021f4d;color:#fff;font-weight:750;text-decoration:none;box-shadow:0 5px 14px #021f4d14;transition:transform .2s,box-shadow .2s}
-.online-launch__cta span[aria-hidden]{color:#f9b603;transition:transform .2s}
-.online-launch__cta:hover{transform:translateY(-2px);box-shadow:0 8px 18px #021f4d25}
-.online-launch__cta:hover span[aria-hidden]{transform:translate(2px,-2px)}
-.online-launch__cta:focus-visible,.online-launch__phone:focus-visible,.online-launch summary:focus-visible{outline:3px solid #926500;outline-offset:4px}
-.online-launch__phone{display:inline-block;color:#021f4d;font-size:.7rem;margin-top:.45rem;text-decoration:none}
-.online-launch__details{font-size:.7rem;margin-top:.6rem;color:#526078}
-.online-launch__details summary{cursor:pointer;width:fit-content;text-underline-offset:3px}
-.online-launch__details p{margin:.5rem 0;line-height:1.6}
-.online-launch + .premium-hero{padding-top:clamp(2rem,5vw,4rem)}
-@keyframes launch-light{from{transform:translateX(-35%)}to{transform:translateX(35%)}}
-@keyframes launch-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes launch-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:999px){.online-launch__inner{gap:1.2rem}.online-launch__price{padding-left:1rem}.online-launch__date{display:none}}
-@media(max-width:767px){.online-launch{padding:1.1rem 0 .7rem}.online-launch__inner{grid-template-columns:1fr auto;gap:1rem}.online-launch__copy{grid-column:1/-1}.online-launch__price{border:0;padding:0}.online-launch__subjects span{display:block;margin:.2rem 0 0}.online-launch__date{display:inline}.online-launch__cta{padding:.75rem 1rem}.online-launch__label{font-size:.6rem;letter-spacing:.03em}}
-@media(prefers-reduced-motion:reduce){.online-launch::before,.online-launch::after,.online-launch__inner{animation:none}.online-launch__cta,.online-launch__cta span[aria-hidden]{transition:none}.online-launch__cta:hover,.online-launch__cta:hover span[aria-hidden]{transform:none}}
+#accueil{padding:calc(var(--header-h,86px) + 42px) 0 48px;background:radial-gradient(ellipse at 78% 45%,#fff2cd,transparent 48%),#faf8f2}
+#accueil .premium-hero__grid{display:grid;grid-template-columns:1fr 1fr;gap:3%;align-items:center}
+#accueil .premium-title{font-size:clamp(3rem,5.4vw,5.6rem);line-height:1.04;margin:18px 0;letter-spacing:-.06em}
+#accueil .premium-description{font-size:1.05rem;line-height:1.6;margin:0;max-width:48ch}
+.xx-offer{margin:24px 0;padding:20px 24px;background:radial-gradient(ellipse at 100% 115%,#20558c,transparent 70%),#061d41;color:white;border-radius:20px;box-shadow:0 12px 28px #071d4017}
+.xx-offer p{font-size:.73rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;margin:0;color:#ffda82}
+.xx-offer div{display:flex;gap:0 12px;align-items:baseline;flex-wrap:wrap;font-size:.95rem}
+.xx-offer strong{font-size:clamp(1.8rem,3vw,2.65rem);letter-spacing:-.05em;line-height:1.4}
+.xx-offer small{display:block;margin:4px 0 8px;color:#e1ebff}
+.xx-offer a{color:#ffda82;font-size:.85rem;font-weight:700}
+.xx-actions{display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap;font-size:.9rem;font-weight:800;color:#061d41}
+.xx-actions a:first-child{background:#ffcb51;color:#061d41;border-radius:40px;padding:15px 20px}
+.xx-actions a:hover,.xx-offer a:hover{text-decoration:underline;text-underline-offset:4px}
+#cours .service,#niveaux .level,#methode .step{border-radius:22px;border:1px solid #10295518;box-shadow:0 12px 32px #10295509}
+#faq .faq__item{background:#faf8f2;padding-inline:20px;border-radius:16px;margin-bottom:10px;border:1px solid #10295512}
+@media(max-width:850px){
+ #accueil{padding:calc(var(--header-h,80px) + 28px) 0 18px}
+ #accueil .premium-hero__grid{grid-template-columns:100%;gap:20px}
+ #accueil .premium-hero__content{margin:auto;text-align:center;max-width:540px;width:100%}
+ #accueil .premium-title{font-size:clamp(2.45rem,11vw,4rem)}
+ #accueil .premium-description{margin:auto;font-size:1rem}
+ .xx-offer{padding:18px 12px;margin:18px auto}
+ .xx-offer div,.xx-actions,#accueil .premium-label{justify-content:center}
+ #accueil .premium-visual{width:100%;max-width:480px;margin:auto}
+}
+.xp-links{background:#071e40;color:white}
+.xp-links .container{display:grid;grid-template-columns:repeat(4,1fr)}
+.xp-links a{display:flex;align-items:center;justify-content:center;gap:15px;color:white;padding:25px 6px;font-size:1rem;font-weight:750;text-decoration:none}
+.xp-links a:hover,.xp-links a:focus-visible{background:#12345d}
+.xp-links svg{width:32px;height:32px;stroke:#ffce65;fill:none;stroke-width:1.5;stroke-linejoin:round}
+.xp-links small{display:block;font-weight:400;font-size:.83rem;margin-top:3px;color:#c4d4ea}
+.xp{padding-block:clamp(40px,6vw,88px);scroll-margin-top:90px;color:#092348}
+.xp h2{font-size:clamp(2.3rem,4vw,4.1rem);letter-spacing:-.055em;margin:8px 0 32px;line-height:1.1}
+.xp-panes{display:grid;grid-template-columns:.86fr 1.14fr;gap:24px}
+.xp article{min-width:0;border-radius:28px;padding:clamp(22px,3.2vw,46px);box-shadow:0 16px 46px #152d4910}
+.xp-search{scroll-margin-top:100px;background:#fff;border:1px solid #dde4ec}
+.xp-lab{scroll-margin-top:100px;background:radial-gradient(ellipse at top right,#154978,transparent 65%),#081e3e;color:white}
+.xp .xp-tag{font-weight:800;font-size:.73rem;text-transform:uppercase;letter-spacing:.13em;color:#876020;margin:0}
+.xp-lab .xp-tag{color:#ffda83}
+.xp h3{font-size:clamp(1.55rem,2.35vw,2.35rem);line-height:1.2;letter-spacing:-.045em;margin:10px 0;color:inherit}
+.xp-lab p{color:#e0ebfa;font-size:.95rem;margin:0;line-height:1.5}
+.xp label{display:block;min-width:0;font-weight:700;font-size:.87rem}
+.xp-search label{margin-top:17px}
+.xp select{display:block;width:100%;border:1px solid #d7dfe9;color:#0a2444;background:#f8fafc;font:inherit;font-size:1rem;font-weight:500;text-overflow:ellipsis;border-radius:12px;margin-top:5px;padding:12px}
+.xp button{border-radius:12px;padding:13px 16px;font-weight:750;cursor:pointer;border:0;background:#ffcf62;color:#071e40}
+.xp button:hover{background:#ffdd8c}
+.xp button:disabled{opacity:.55;cursor:default}
+.xp-search button{width:100%;display:flex;justify-content:space-between;background:#0b2951;color:white;font-size:1rem}
+.xp-search button:hover{background:#17447a}
+.xp-search a{display:block;text-align:center;margin-top:14px;font-size:.9rem;font-weight:700}
+#xp-count{font-size:.83rem;color:#54657a;margin:16px 0}
+.xp-scene svg{display:block;width:100%;margin:16px 0}
+.xp-sliders{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.xp-sliders output{float:right;color:#97ecda}
+.xp input{display:block;width:100%;accent-color:#ffcc5a;height:32px;cursor:pointer}
+.xp-result,.xp-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.xp-result{justify-content:space-between;padding:12px 0;border-top:1px solid #ffffff38;margin:8px 0;font-size:1.2rem}
+.xp-result output{font-size:2rem;font-weight:800;color:#ffda82}
+.xp-controls button+button{background:transparent;color:white;text-decoration:underline;text-underline-offset:4px}
+#xp-answer:not(:empty){margin-top:12px;color:#a2f1dd}
+@media(max-width:860px){
+.xp-links .container{grid-template-columns:1fr 1fr}
+.xp-links a{justify-content:flex-start;padding:15px 4px;gap:8px;font-size:.9rem}
+.xp-links small{font-size:.72rem}
+.xp-links svg{width:23px;height:23px}
+.xp-panes{grid-template-columns:100%}
+.xp-lab{grid-row:1}
+.xp-sliders{gap:12px}
+}
+@media(max-width:420px){.xp-links small{display:none}.xp-links a{font-size:.8rem}.xp-sliders output{display:block;float:none}.xp-result output{font-size:1.6rem}}
 </style>

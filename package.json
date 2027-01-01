@@ -15,6 +15,9 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.1",
     "@astrojs/sitemap": "^3.7.4",
+    "@daily-co/daily-js": "^0.96.0",
+    "@netlify/blobs": "^10.7.13",
+    "@netlify/identity": "2.0.1",
     "astro": "^7.3.5",
     "katex": "^0.16.47",
     "rehype-katex": "^7.0.1",

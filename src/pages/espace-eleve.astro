@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import catalog from '../lib/quizzes/catalog.json';
+import { ressourcesPubliees } from '../lib/contenus';
+const resources = await ressourcesPubliees();
+const levels = ['4e','3e','Seconde','Première','Terminale'];
+const chapters = catalog.map(({id,title,subject,level,series,href}) => ({
+  id,title,subject,level,series,href,
+  lesson: resources.some(r=>r.id===id) ? '/ressources/'+id+'/' : null
+}));
+---
+<BaseLayout titre="Mon espace élève" description="Organisez vos révisions, retrouvez vos cours et suivez vos résultats." actif="eleve" noindex>
+<link rel="stylesheet" href="/assets/css/eleve.css"/>
+<section class="container student" data-student data-chapters={JSON.stringify(chapters)}>
+  <div class="st-head">
+    <div><p class="st-label">Xam Xam Academy · Espace élève</p><h1>Mes révisions</h1></div>
+    <div class="st-actions"><a class="st-btn" href="/live/">Classe en direct</a><a href="/ressources/">Tous les cours</a><a href="/progression/">Mes résultats →</a></div>
+  </div>
+  <p id="waiting">Connexion en cours de vérification…</p><details id="account" hidden>
+    <summary id="accountLabel">Connexion élève</summary>
+    <form id="sign">
+      <label id="mailField">Adresse e-mail<input type="email" id="mail" autocomplete="email" required /></label>
+      <label>Mot de passe<input type="password" id="pass" required autocomplete="current-password"/></label>
+      <button class="st-btn" id="enter">Se connecter</button>
+      <button type="button" id="join">Créer un compte</button>
+      <button type="button" id="forgot">Mot de passe oublié</button>
+    </form>
+    <button hidden id="leave">Se déconnecter</button>
+    <p id="authNote" role="status"></p>
+  </details>
+  <p id="storage">Les scores restent sur ce navigateur, même après déconnexion. Ils sont visibles par les autres utilisateurs de cet appareil.</p>
+  <noscript>Activez JavaScript pour personnaliser votre parcours ou <a href="/quiz/">ouvrez le catalogue des quiz</a>.</noscript>
+  <div class="st-controls">
+    <label>Ma classe<select id="level">{levels.map(l=><option>{l}</option>)}</select></label>
+    <label>Matière<select id="subject"><option value="">Toutes les matières</option></select></label>
+    <label>Objectif hebdomadaire<select id="target">{[1,2,3,5,7,10].map(n=><option value={n}>{n} quiz</option>)}</select></label>
+  </div>
+  <div class="st-grid">
+    <section class="st-feature">
+      <p class="st-label" id="reason">Ma prochaine séance</p>
+      <h2 id="next">Choisis ta classe</h2>
+      <p id="detail"></p>
+      <div class="st-actions"><a class="st-btn" id="start" href="/quiz/">Commencer le quiz →</a><a id="lesson" href="/ressources/">Voir les cours</a></div>
+    </section>
+    <section class="st-week">
+      <h2>Cette semaine</h2><strong id="week"></strong>
+      <progress id="meter" aria-label="Objectif hebdomadaire"></progress>
+      <p id="stats"></p><small>Quiz complets depuis lundi, selon les filtres choisis.</small>
+    </section>
+  </div>
+  <div class="st-head"><h2>Mes chapitres</h2><input id="find" type="search" placeholder="Rechercher une notion" aria-label="Rechercher une notion"/></div>
+  <div class="st-actions" id="filters">
+    <button data-view="all" aria-pressed="true">Tous</button>
+    <button data-view="due" aria-pressed="false">À réviser</button>
+    <button data-view="new" aria-pressed="false">À découvrir</button>
+    <button data-view="saved" aria-pressed="false">Favoris</button>
+  </div>
+  <p id="count" role="status"></p>
+  <ul id="chapters"></ul>
+  <button id="more" hidden>Afficher la suite</button>
+</section>
+</BaseLayout>
+<script>import '../scripts/eleve.mjs';</script>

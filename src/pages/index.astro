@@ -3,6 +3,8 @@
    PAGE D'ACCUEIL
    Les textes se modifient directement dans le HTML ci-dessous.
    ===================================================================== */
+import quizCatalog from '../lib/quizzes/catalog.json';
+const xpBank = JSON.stringify(quizCatalog.map(({level,subject,title,href})=>({level,subject,title,href}))).replace(/</g,'\\u003c');
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ScienceHero from '../components/ScienceHero.astro';
 import Illustration from '../components/Illustration.astro';
@@ -42,7 +44,7 @@ const jsonLd = {
   <section class="premium-hero" id="accueil" aria-labelledby="hero-title">
     <div class="container premium-hero__grid">
       <div class="premium-hero__content">
-        <p class="premium-label"><span></span> Sénégal · Collège et lycée</p>
+        <p class="premium-label"><span></span> Dakar · Thiès · En ligne</p>
         <h1 class="premium-title" id="hero-title">Les sciences,<br>à votre <em>portée.</em></h1>
         <p class="premium-description">En Maths et en Physique-Chimie, apprenez à résoudre un exercice pas à pas et à expliquer chaque étape.</p>
         <div class="xx-offer">
@@ -53,13 +55,105 @@ const jsonLd = {
         </div>
         <div class="xx-actions">
           <a href="https://wa.me/221711715359?text=Bonjour%20Xam%20Xam%20Academy%2C%20je%20souhaite%20m%E2%80%99inscrire%20aux%20cours%20en%20ligne.%0AClasse%20%3A%20%0AMati%C3%A8re(s)%20%3A%20%0ADisponibilit%C3%A9s%20%3A%20" target="_blank" rel="noopener">Inscription WhatsApp ↗</a>
-          <a href="/ressources/">Réviser en autonomie →</a>
+          <a href="#xp-labo">Essayer le laboratoire →</a>
         </div>
       </div>
       <div class="premium-visual"><div class="hero-science"><ScienceHero /></div></div>
     </div>
   </section>
-  <div class="premium-band"><div class="container"><span><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Cours &amp; exercices</span><span><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg>Du collège à la Licence</span><span><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Accompagnement personnalisé</span></div></div>
+  <nav class="xp-links" aria-label="Accès rapides">
+ <div class="container">
+ <a href="#xp-quiz"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9l2 2 5-5M8 16h8"/></svg><span>Quiz corrigés<small>Choisir un chapitre</small></span></a>
+ <a href="/espace-eleve/"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v8"/></svg><span>Espace élève<small>Suivre mes progrès</small></span></a>
+ <a href="/live/"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="M16 10l6-4v12l-6-4"/></svg><span>Classe en direct<small>Accéder à la salle</small></span></a>
+ <a href="/tableau/"><svg viewBox="0 0 24 24"><path d="M3 3h18v14H3zM12 17v4M8 21h8M6 13l4-4 3 3 5-6"/></svg><span>Studio Pro<small>Ouvrir le tableau</small></span></a>
+ </div>
+</nav>
+<section id="atelier" class="xp container" aria-labelledby="atelier-title">
+ <p class="eyebrow">L’atelier des sciences</p>
+ <h2 id="atelier-title">À toi de jouer.</h2>
+ <div class="xp-panes">
+ <article class="xp-search" id="xp-quiz">
+ <p class="xp-tag">Quiz · Collège et lycée</p>
+ <h3>Trouve ton chapitre</h3>
+ <form id="xp-form" action="/quiz/">
+ <label>Classe<select id="xp-level"><option>4e</option><option selected>3e</option><option value="Seconde">Seconde S</option><option value="Première">Première S2</option><option>Terminale</option></select></label>
+ <label>Matière<select id="xp-subject"></select></label>
+ <label>Chapitre<select id="xp-topic"></select></label>
+ <p id="xp-count" role="status"></p>
+ <button type="submit">Commencer le quiz <span>→</span></button>
+ </form><a href="/quiz/">Tous les quiz corrigés ↗</a>
+ </article>
+ <article class="xp-lab" id="xp-labo">
+ <p class="xp-tag">Laboratoire · Première S2</p>
+ <h3>L’énergie cinétique</h3>
+ <p>Que se passe-t-il si tu doubles la vitesse du ballon ?</p>
+ <div class="xp-scene">
+ <svg viewBox="0 0 480 142" role="img" aria-label="Ballon et vecteur vitesse">
+ <defs>
+ <radialGradient id="xp-orb" cx="30%" cy="22%" r="80%"><stop stop-color="#fff3b9"/><stop offset=".47" stop-color="#ffbd39"/><stop offset="1" stop-color="#bf5905"/></radialGradient>
+ <pattern id="xp-paper" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#a6cdff" stroke-opacity=".16"/></pattern>
+ </defs>
+ <rect width="480" height="142" fill="url(#xp-paper)"/>
+ <path d="M20 116H460" stroke="#88a6c8"/><ellipse cx="83" cy="117" rx="47" ry="5" fill="#03172e"/>
+ <circle cx="80" cy="72" r="43" fill="url(#xp-orb)"/>
+ <path d="M41 53Q84 98 114 46M75 30Q48 85 92 113M40 89Q83 48 119 90" fill="none" stroke="#753601" stroke-width="3" opacity=".65"/>
+ <path id="xp-vec" stroke="#83e8d4" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="146" y="50" id="xp-speed" fill="#b9ffef" font-size="18" font-weight="700"></text>
+ </svg>
+ </div>
+ <div class="xp-sliders">
+ <label>Masse <output id="xp-mass"></output><input id="xp-m" type="range" min="0.1" max="3" step="0.1" value="0.5"/></label>
+ <label>Vitesse <output id="xp-velocity"></output><input id="xp-v" type="range" min="0" max="20" step="1" value="8"/></label>
+ </div>
+ <div class="xp-result"><span>E<sub>c</sub> = ½ × m × v²</span><output id="xp-energy" aria-live="polite">16 J</output></div>
+ <div class="xp-controls"><button type="button" id="xp-double">Doubler la vitesse</button><button type="button" id="xp-reset">Réinitialiser</button></div>
+ <p id="xp-answer" role="status"></p>
+ </article>
+ </div>
+</section>
+<script id="xp-bank" type="application/json" is:inline set:html={xpBank}></script>
+<script is:inline>
+(()=>{
+const xp=id=>document.getElementById('xp-'+id);
+const bank=JSON.parse(xp('bank').textContent);
+const level=xp('level'),subject=xp('subject'),topic=xp('topic');
+function options(){
+ const all=bank.filter(q=>q.level===level.value);
+ const old=subject.value;
+ const subjects=[...new Set(all.map(q=>q.subject))].sort((a,b)=>a.localeCompare(b,'fr'));
+ subject.replaceChildren(...subjects.map(s=>new Option(s,s)));
+ subject.value=subjects.includes(old)?old:'Physique';
+ chapters();
+}
+function chapters(){
+ const list=bank.filter(q=>q.level===level.value&&q.subject===subject.value).sort((a,b)=>a.title.localeCompare(b.title,'fr'));
+ topic.replaceChildren(...list.map(q=>new Option(q.title,q.href)));
+ xp('count').textContent=list.length+' chapitre'+(list.length>1?'s':'')+' · Correction automatique';
+}
+level.onchange=options;subject.onchange=chapters;options();
+xp('form').onsubmit=e=>{e.preventDefault();if(topic.value)location.assign(topic.value)};
+const mass=xp('m'),velocity=xp('v');
+const fmt=n=>n.toLocaleString('fr-FR',{maximumFractionDigits:2});
+function simulate(){
+ const m=Number(mass.value),v=Number(velocity.value),x=80+18*v;
+ xp('mass').textContent=fmt(m)+' kg';
+ xp('speed').textContent=xp('velocity').textContent=v+' m/s';
+ xp('energy').textContent=fmt(m*v*v/2)+' J';
+ xp('vec').setAttribute('d',v?'M80 72H'+x+'l-12 -8m12 8l-12 8':'');
+ xp('double').disabled=v===0||v>10;
+ xp('answer').textContent=v===0?'Au repos, le ballon a une énergie cinétique nulle.':v>10?'Choisis une vitesse de 10 m/s ou moins pour la doubler.':'';
+}
+mass.oninput=velocity.oninput=simulate;
+xp('reset').onclick=()=>{mass.value='0.5';velocity.value='8';simulate()};
+xp('double').onclick=()=>{
+ const before=xp('energy').textContent;
+ velocity.value=String(Number(velocity.value)*2);simulate();
+ xp('answer').textContent='De '+before+' à '+xp('energy').textContent+' : à masse constante, l’énergie est multipliée par 4.';
+};
+simulate();
+})();
+</script>
 
   <!-- =================================================================
        NOS COURS
@@ -682,4 +776,49 @@ const jsonLd = {
  .xx-offer div,.xx-actions,#accueil .premium-label{justify-content:center}
  #accueil .premium-visual{width:100%;max-width:480px;margin:auto}
 }
+.xp-links{background:#071e40;color:white}
+.xp-links .container{display:grid;grid-template-columns:repeat(4,1fr)}
+.xp-links a{display:flex;align-items:center;justify-content:center;gap:15px;color:white;padding:25px 6px;font-size:1rem;font-weight:750;text-decoration:none}
+.xp-links a:hover,.xp-links a:focus-visible{background:#12345d}
+.xp-links svg{width:32px;height:32px;stroke:#ffce65;fill:none;stroke-width:1.5;stroke-linejoin:round}
+.xp-links small{display:block;font-weight:400;font-size:.83rem;margin-top:3px;color:#c4d4ea}
+.xp{padding-block:clamp(40px,6vw,88px);scroll-margin-top:90px;color:#092348}
+.xp h2{font-size:clamp(2.3rem,4vw,4.1rem);letter-spacing:-.055em;margin:8px 0 32px;line-height:1.1}
+.xp-panes{display:grid;grid-template-columns:.86fr 1.14fr;gap:24px}
+.xp article{min-width:0;border-radius:28px;padding:clamp(22px,3.2vw,46px);box-shadow:0 16px 46px #152d4910}
+.xp-search{scroll-margin-top:100px;background:#fff;border:1px solid #dde4ec}
+.xp-lab{scroll-margin-top:100px;background:radial-gradient(ellipse at top right,#154978,transparent 65%),#081e3e;color:white}
+.xp .xp-tag{font-weight:800;font-size:.73rem;text-transform:uppercase;letter-spacing:.13em;color:#876020;margin:0}
+.xp-lab .xp-tag{color:#ffda83}
+.xp h3{font-size:clamp(1.55rem,2.35vw,2.35rem);line-height:1.2;letter-spacing:-.045em;margin:10px 0;color:inherit}
+.xp-lab p{color:#e0ebfa;font-size:.95rem;margin:0;line-height:1.5}
+.xp label{display:block;min-width:0;font-weight:700;font-size:.87rem}
+.xp-search label{margin-top:17px}
+.xp select{display:block;width:100%;border:1px solid #d7dfe9;color:#0a2444;background:#f8fafc;font:inherit;font-size:1rem;font-weight:500;text-overflow:ellipsis;border-radius:12px;margin-top:5px;padding:12px}
+.xp button{border-radius:12px;padding:13px 16px;font-weight:750;cursor:pointer;border:0;background:#ffcf62;color:#071e40}
+.xp button:hover{background:#ffdd8c}
+.xp button:disabled{opacity:.55;cursor:default}
+.xp-search button{width:100%;display:flex;justify-content:space-between;background:#0b2951;color:white;font-size:1rem}
+.xp-search button:hover{background:#17447a}
+.xp-search a{display:block;text-align:center;margin-top:14px;font-size:.9rem;font-weight:700}
+#xp-count{font-size:.83rem;color:#54657a;margin:16px 0}
+.xp-scene svg{display:block;width:100%;margin:16px 0}
+.xp-sliders{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.xp-sliders output{float:right;color:#97ecda}
+.xp input{display:block;width:100%;accent-color:#ffcc5a;height:32px;cursor:pointer}
+.xp-result,.xp-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.xp-result{justify-content:space-between;padding:12px 0;border-top:1px solid #ffffff38;margin:8px 0;font-size:1.2rem}
+.xp-result output{font-size:2rem;font-weight:800;color:#ffda82}
+.xp-controls button+button{background:transparent;color:white;text-decoration:underline;text-underline-offset:4px}
+#xp-answer:not(:empty){margin-top:12px;color:#a2f1dd}
+@media(max-width:860px){
+.xp-links .container{grid-template-columns:1fr 1fr}
+.xp-links a{justify-content:flex-start;padding:15px 4px;gap:8px;font-size:.9rem}
+.xp-links small{font-size:.72rem}
+.xp-links svg{width:23px;height:23px}
+.xp-panes{grid-template-columns:100%}
+.xp-lab{grid-row:1}
+.xp-sliders{gap:12px}
+}
+@media(max-width:420px){.xp-links small{display:none}.xp-links a{font-size:.8rem}.xp-sliders output{display:block;float:none}.xp-result output{font-size:1.6rem}}
 </style>

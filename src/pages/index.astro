@@ -39,37 +39,24 @@ const jsonLd = {
 <BaseLayout description={description} accueil={true} jsonLd={jsonLd}>
 
 
-  <section class="online-launch" aria-labelledby="online-launch-title">
-    <div class="container online-launch__inner">
-      <div class="online-launch__copy">
-        <p class="online-launch__label"><span aria-hidden="true"></span> Inscriptions ouvertes <span class="online-launch__date">Collège · Lycée</span></p>
-        <h2 id="online-launch-title">Maths &amp; Physique-Chimie <em>en ligne</em></h2>
-        <p class="online-launch__subjects">2 séances de 2 h par semaine et par matière</p>
-      </div>
-      <div class="online-launch__price"><strong>2 500</strong><div>FCFA<span>par mois et par matière</span></div></div>
-      <div class="online-launch__action">
-        <a class="online-launch__cta" href="https://wa.me/221711715359?text=Bonjour%20Xam%20Xam%20Academy%2C%20je%20souhaite%20m%E2%80%99inscrire%20aux%20cours%20en%20ligne.%0AClasse%20%3A%20%0AMati%C3%A8re(s)%20%3A%20%0ADisponibilit%C3%A9s%20%3A%20" target="_blank" rel="noopener">Inscription WhatsApp <span aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a>
-        <a class="online-launch__phone" href="tel:+221711715359">71 171 53 59</a>
-      </div>
-    </div>
-    <div class="container"><details class="online-launch__details"><summary>Voir le programme et le tarif pour deux matières</summary><p>Les deux matières reviennent à 5 000 FCFA par mois, cours, exercices et corrigés inclus. Horaires confirmés selon la classe. <a href="/cours-en-ligne/">Découvrir les cours de Maths et Physique-Chimie en ligne</a>.</p></details></div>
-  </section>
-
   <section class="premium-hero" id="accueil" aria-labelledby="hero-title">
     <div class="container premium-hero__grid">
       <div class="premium-hero__content">
-        <p class="premium-label rise"><span></span> Comprendre. Progresser. Réussir.</p>
-        <h1 class="premium-title rise" id="hero-title" data-delay="1">Les sciences,<br>enfin à votre<br><em>portée.</em></h1>
-        <p class="premium-description rise" data-delay="2">Des cours de Maths et Physique-Chimie au Sénégal, des exercices corrigés et un accompagnement pour progresser au collège et au lycée.</p>
-        <div class="premium-actions rise" data-delay="3">
-          <a class="btn btn--primary btn--lg" href="/ressources/">Commencer à réviser <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-          <a class="premium-text-link" href="/cours-en-ligne/">Rejoindre les cours en ligne <svg class="icon premium-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <p class="premium-label"><span></span> Sénégal · Collège et lycée</p>
+        <h1 class="premium-title" id="hero-title">Les sciences,<br>à votre <em>portée.</em></h1>
+        <p class="premium-description">En Maths et en Physique-Chimie, apprenez à résoudre un exercice pas à pas et à expliquer chaque étape.</p>
+        <div class="xx-offer">
+          <p>Cours en ligne</p>
+          <div><strong>2 500 FCFA</strong> par mois et par matière</div>
+          <small>2 séances de 2 h par semaine et par matière</small>
+          <a href="/cours-en-ligne/">Voir le programme et les tarifs →</a>
         </div>
-        <div class="premium-location rise" data-delay="4"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Dakar · Thiès · En ligne</div>
+        <div class="xx-actions">
+          <a href="https://wa.me/221711715359?text=Bonjour%20Xam%20Xam%20Academy%2C%20je%20souhaite%20m%E2%80%99inscrire%20aux%20cours%20en%20ligne.%0AClasse%20%3A%20%0AMati%C3%A8re(s)%20%3A%20%0ADisponibilit%C3%A9s%20%3A%20" target="_blank" rel="noopener">Inscription WhatsApp ↗</a>
+          <a href="/ressources/">Réviser en autonomie →</a>
+        </div>
       </div>
-      <div class="premium-visual rise" data-delay="2">
-        <div class="hero-science"><ScienceHero /></div>
-      </div>
+      <div class="premium-visual"><div class="hero-science"><ScienceHero /></div></div>
     </div>
   </section>
   <div class="premium-band"><div class="container"><span><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Cours &amp; exercices</span><span><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg>Du collège à la Licence</span><span><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Accompagnement personnalisé</span></div></div>
@@ -82,7 +69,7 @@ const jsonLd = {
       <div class="section-head reveal">
         <p class="eyebrow">Nos cours</p>
         <h2 class="section-title" id="cours-title">À chaque élève,<br>sa façon de progresser.</h2>
-        <p class="section-lead">Trois formats complémentaires pour comprendre, s’entraîner et progresser en Physique-Chimie.</p>
+        <p class="section-lead">À domicile à Dakar ou Thiès, en groupe ou en ligne, choisissez le format qui convient à votre enfant.</p>
       </div>
 
       <div class="grid grid--3">
@@ -525,6 +512,10 @@ const jsonLd = {
 
       <div class="faq__list reveal">
         <details class="faq__item" name="faq">
+          <summary>Quel est le tarif des cours en ligne ?</summary>
+          <div class="faq__answer"><p>2 500 FCFA par mois et par matière, soit 5 000 FCFA pour les Maths et la Physique-Chimie ensemble. Chaque matière comprend deux séances de deux heures par semaine.</p></div>
+        </details>
+        <details class="faq__item" name="faq">
           <summary>Où sont proposés les cours à domicile&nbsp;?<svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
           <div class="faq__answer"><p>Dakar et Thiès.</p></div>
         </details>
@@ -666,68 +657,29 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
-.online-launch{position:relative;isolation:isolate;overflow:hidden;margin-top:max(var(--header-h),86px);padding:1.4rem 0 .65rem;background:linear-gradient(110deg,#fffdf7,#f6edda 65%,#fffaf0);color:#021f4d;border-bottom:1px solid #dfceaa}
-.online-launch::before{content:"";position:absolute;inset:-100% -40%;z-index:-1;background:linear-gradient(110deg,transparent 42%,#fff9 48%,#f9b60318 51%,transparent 57%);transform:translateX(-35%);animation:launch-light 3.8s ease-out both;pointer-events:none}
-.online-launch::after{content:"";position:absolute;bottom:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,#f9b603,transparent);transform-origin:left;animation:launch-line 1.1s ease-out both}
-.online-launch__inner{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2.5rem;align-items:center;animation:launch-enter .7s ease-out both}
-.online-launch__label{display:flex;align-items:center;gap:.5rem;font-size:.65rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin:0 0 .6rem}
-.online-launch__label>span:first-child{width:6px;height:6px;background:#ad7900;border-radius:50%;box-shadow:0 0 0 4px #f9b60320}
-.online-launch__date{border-left:1px solid #d4c6ac;padding-left:.65rem;letter-spacing:.04em}
-.online-launch h2{font-size:clamp(1.25rem,2.1vw,1.85rem);line-height:1.2;letter-spacing:-.035em;margin:0 0 .45rem}
-.online-launch h2 em{font-style:normal;color:#926500}
-.online-launch__subjects{margin:0;font-size:.85rem;font-weight:650}
-.online-launch__subjects span{font-weight:400;margin-left:.7rem;color:#526078}
-.online-launch__price{display:flex;align-items:center;gap:.6rem;border-left:1px solid #dcccae;padding-left:2rem;white-space:nowrap}
-.online-launch__price strong{font-size:clamp(2rem,3vw,2.8rem);letter-spacing:-.055em;line-height:1}
-.online-launch__price div{font-weight:800;font-size:.8rem}
-.online-launch__price span{display:block;font-weight:400;font-size:.7rem;margin-top:.25rem}
-.online-launch__action{text-align:center}
-.online-launch__cta{display:flex;align-items:center;justify-content:center;gap:1.2rem;padding:.85rem 1.3rem;border-radius:8px;background:#021f4d;color:#fff;font-weight:750;text-decoration:none;box-shadow:0 5px 14px #021f4d14;transition:transform .2s,box-shadow .2s}
-.online-launch__cta span[aria-hidden]{color:#f9b603;transition:transform .2s}
-.online-launch__cta:hover{transform:translateY(-2px);box-shadow:0 8px 18px #021f4d25}
-.online-launch__cta:hover span[aria-hidden]{transform:translate(2px,-2px)}
-.online-launch__cta:focus-visible,.online-launch__phone:focus-visible,.online-launch summary:focus-visible{outline:3px solid #926500;outline-offset:4px}
-.online-launch__phone{display:inline-block;color:#021f4d;font-size:.7rem;margin-top:.45rem;text-decoration:none}
-.online-launch__details{font-size:.7rem;margin-top:.6rem;color:#526078}
-.online-launch__details summary{cursor:pointer;width:fit-content;text-underline-offset:3px}
-.online-launch__details p{margin:.5rem 0;line-height:1.6}
-.online-launch + .premium-hero{padding-top:clamp(2rem,5vw,4rem)}
-@keyframes launch-light{from{transform:translateX(-35%)}to{transform:translateX(35%)}}
-@keyframes launch-line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes launch-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:999px){.online-launch__inner{gap:1.2rem}.online-launch__price{padding-left:1rem}.online-launch__date{display:none}}
-@media(max-width:767px){.online-launch{padding:1.1rem 0 .7rem}.online-launch__inner{grid-template-columns:1fr auto;gap:1rem}.online-launch__copy{grid-column:1/-1}.online-launch__price{border:0;padding:0}.online-launch__subjects span{display:block;margin:.2rem 0 0}.online-launch__date{display:inline}.online-launch__cta{padding:.75rem 1rem}.online-launch__label{font-size:.6rem;letter-spacing:.03em}}
-@media(prefers-reduced-motion:reduce){.online-launch::before,.online-launch::after,.online-launch__inner{animation:none}.online-launch__cta,.online-launch__cta span[aria-hidden]{transition:none}.online-launch__cta:hover,.online-launch__cta:hover span[aria-hidden]{transform:none}}
-
-.online-launch{
-  background:radial-gradient(ellipse at 73% 120%,#174976,transparent 62%),linear-gradient(115deg,#061730,#092958);
-  color:#fff;border:0;padding:1.65rem 0 1rem
-}
-.online-launch::before{
-  inset:0;background:repeating-radial-gradient(circle at 93% 175%,transparent 0 19px,#ffffff0b 20px 21px);
-  animation:none;transform:none
-}
-.online-launch h2,.online-launch__phone,.online-launch__details a{color:#fff}
-.online-launch h2 em,.online-launch__price strong,.online-launch__label{color:#ffda82}
-.online-launch__label>span:first-child{background:#ffcb50}
-.online-launch__subjects,.online-launch__details,.online-launch__price span{color:#dae7fb;font-size:.85rem}
-.online-launch__price{border-color:#ffffff42}
-.online-launch__price strong{font-size:clamp(2.4rem,4vw,3.6rem)}
-.online-launch__cta,.online-launch__cta:hover{color:#071e40;background:#ffd16a;border-radius:2rem;gap:.5rem}
-.online-launch__cta:hover{background:#ffe19a}
-.online-launch__cta span[aria-hidden]{color:inherit}
-.online-launch__phone{font-size:.82rem}
-.online-launch :focus-visible{outline:3px solid white;outline-offset:4px}
-@media(max-width:1100px){
-  .online-launch__inner{grid-template-columns:1fr auto;gap:1rem}
-  .online-launch__copy{grid-column:1/-1}
-}
-@media(max-width:620px){
-  .online-launch__inner{grid-template-columns:100%;text-align:center;gap:.85rem}
-  .online-launch__label,.online-launch__price{justify-content:center}
-  .online-launch__price{border:0;padding:0}
-  .online-launch__price div{text-align:left}
-  .online-launch__cta{max-width:22rem;margin:auto}
-  .online-launch__details summary{margin:auto;text-align:center;font-size:.78rem}
+#accueil{padding:calc(var(--header-h,86px) + 42px) 0 48px;background:radial-gradient(ellipse at 78% 45%,#fff2cd,transparent 48%),#faf8f2}
+#accueil .premium-hero__grid{display:grid;grid-template-columns:1fr 1fr;gap:3%;align-items:center}
+#accueil .premium-title{font-size:clamp(3rem,5.4vw,5.6rem);line-height:1.04;margin:18px 0;letter-spacing:-.06em}
+#accueil .premium-description{font-size:1.05rem;line-height:1.6;margin:0;max-width:48ch}
+.xx-offer{margin:24px 0;padding:20px 24px;background:radial-gradient(ellipse at 100% 115%,#20558c,transparent 70%),#061d41;color:white;border-radius:20px;box-shadow:0 12px 28px #071d4017}
+.xx-offer p{font-size:.73rem;letter-spacing:.15em;text-transform:uppercase;font-weight:800;margin:0;color:#ffda82}
+.xx-offer div{display:flex;gap:0 12px;align-items:baseline;flex-wrap:wrap;font-size:.95rem}
+.xx-offer strong{font-size:clamp(1.8rem,3vw,2.65rem);letter-spacing:-.05em;line-height:1.4}
+.xx-offer small{display:block;margin:4px 0 8px;color:#e1ebff}
+.xx-offer a{color:#ffda82;font-size:.85rem;font-weight:700}
+.xx-actions{display:flex;gap:14px 20px;align-items:center;flex-wrap:wrap;font-size:.9rem;font-weight:800;color:#061d41}
+.xx-actions a:first-child{background:#ffcb51;color:#061d41;border-radius:40px;padding:15px 20px}
+.xx-actions a:hover,.xx-offer a:hover{text-decoration:underline;text-underline-offset:4px}
+#cours .service,#niveaux .level,#methode .step{border-radius:22px;border:1px solid #10295518;box-shadow:0 12px 32px #10295509}
+#faq .faq__item{background:#faf8f2;padding-inline:20px;border-radius:16px;margin-bottom:10px;border:1px solid #10295512}
+@media(max-width:850px){
+ #accueil{padding:calc(var(--header-h,80px) + 28px) 0 18px}
+ #accueil .premium-hero__grid{grid-template-columns:100%;gap:20px}
+ #accueil .premium-hero__content{margin:auto;text-align:center;max-width:540px;width:100%}
+ #accueil .premium-title{font-size:clamp(2.45rem,11vw,4rem)}
+ #accueil .premium-description{margin:auto;font-size:1rem}
+ .xx-offer{padding:18px 12px;margin:18px auto}
+ .xx-offer div,.xx-actions,#accueil .premium-label{justify-content:center}
+ #accueil .premium-visual{width:100%;max-width:480px;margin:auto}
 }
 </style>

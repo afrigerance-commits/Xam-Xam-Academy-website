@@ -10,7 +10,7 @@ import DerniersAjouts from '../components/DerniersAjouts.astro';
 import { YOUTUBE_URL } from '../lib/constantes';
 
 const description =
-  'Cours de Maths et Physique-Chimie en ligne au Sénégal : collège, lycée, exercices corrigés et préparation BFEM/Bac. Dès 5 000 FCFA/mois/matière.';
+  'Cours de Maths et Physique-Chimie en ligne au Sénégal : collège, lycée, exercices corrigés et préparation BFEM/Bac. 2 500 FCFA par mois et par matière.';
 
 // Données structurées (compréhension du site par Google)
 const jsonLd = {
@@ -42,17 +42,17 @@ const jsonLd = {
   <section class="online-launch" aria-labelledby="online-launch-title">
     <div class="container online-launch__inner">
       <div class="online-launch__copy">
-        <p class="online-launch__label"><span aria-hidden="true"></span> Inscriptions ouvertes <span class="online-launch__date">Dès le 7 octobre 2026</span></p>
-        <h2 id="online-launch-title">Votre prochain déclic <em>commence en ligne.</em></h2>
-        <p class="online-launch__subjects">Maths &amp; Physique-Chimie <span>Collège · Lycée</span></p>
+        <p class="online-launch__label"><span aria-hidden="true"></span> Inscriptions ouvertes <span class="online-launch__date">Collège · Lycée</span></p>
+        <h2 id="online-launch-title">Maths &amp; Physique-Chimie <em>en ligne</em></h2>
+        <p class="online-launch__subjects">2 séances de 2 h par semaine et par matière</p>
       </div>
-      <div class="online-launch__price"><strong>5 000</strong><div>FCFA<span>/ mois / matière</span></div></div>
+      <div class="online-launch__price"><strong>2 500</strong><div>FCFA<span>par mois et par matière</span></div></div>
       <div class="online-launch__action">
-        <a class="online-launch__cta" href="https://wa.me/221711715359?text=Bonjour%20Xam%20Xam%20Academy%2C%20je%20souhaite%20m%E2%80%99inscrire%20aux%20cours%20en%20ligne.%0AClasse%20%3A%20%0AMati%C3%A8re(s)%20%3A%20%0ADisponibilit%C3%A9s%20%3A%20" target="_blank" rel="noopener">Je m’inscris <span aria-hidden="true">↗</span><span class="sr-only"> sur WhatsApp (nouvel onglet)</span></a>
+        <a class="online-launch__cta" href="https://wa.me/221711715359?text=Bonjour%20Xam%20Xam%20Academy%2C%20je%20souhaite%20m%E2%80%99inscrire%20aux%20cours%20en%20ligne.%0AClasse%20%3A%20%0AMati%C3%A8re(s)%20%3A%20%0ADisponibilit%C3%A9s%20%3A%20" target="_blank" rel="noopener">Inscription WhatsApp <span aria-hidden="true">↗</span><span class="sr-only"> (nouvel onglet)</span></a>
         <a class="online-launch__phone" href="tel:+221711715359">71 171 53 59</a>
       </div>
     </div>
-    <div class="container"><details class="online-launch__details"><summary>Le programme en bref</summary><p>Cours, exercices et corrigés · Deux séances de 2 heures par semaine et par matière. Horaires confirmés selon la classe. <a href="/cours-en-ligne/">Découvrir les cours de Maths et Physique-Chimie en ligne</a>.</p></details></div>
+    <div class="container"><details class="online-launch__details"><summary>Voir le programme et le tarif pour deux matières</summary><p>Les deux matières reviennent à 5 000 FCFA par mois, cours, exercices et corrigés inclus. Horaires confirmés selon la classe. <a href="/cours-en-ligne/">Découvrir les cours de Maths et Physique-Chimie en ligne</a>.</p></details></div>
   </section>
 
   <section class="premium-hero" id="accueil" aria-labelledby="hero-title">
@@ -320,7 +320,7 @@ const jsonLd = {
 
       <p class="online__note reveal">
         <svg class="icon" aria-hidden="true"><use href="#i-message"/></svg>
-        Les modalités de chaque formule vous sont communiquées sur simple demande via WhatsApp.
+        Cours en ligne à 2 500 FCFA par mois et par matière. Contactez-nous pour connaître les services inclus dans chaque formule.
       </p>
     </div>
   </section>
@@ -698,4 +698,36 @@ const jsonLd = {
 @media(max-width:999px){.online-launch__inner{gap:1.2rem}.online-launch__price{padding-left:1rem}.online-launch__date{display:none}}
 @media(max-width:767px){.online-launch{padding:1.1rem 0 .7rem}.online-launch__inner{grid-template-columns:1fr auto;gap:1rem}.online-launch__copy{grid-column:1/-1}.online-launch__price{border:0;padding:0}.online-launch__subjects span{display:block;margin:.2rem 0 0}.online-launch__date{display:inline}.online-launch__cta{padding:.75rem 1rem}.online-launch__label{font-size:.6rem;letter-spacing:.03em}}
 @media(prefers-reduced-motion:reduce){.online-launch::before,.online-launch::after,.online-launch__inner{animation:none}.online-launch__cta,.online-launch__cta span[aria-hidden]{transition:none}.online-launch__cta:hover,.online-launch__cta:hover span[aria-hidden]{transform:none}}
+
+.online-launch{
+  background:radial-gradient(ellipse at 73% 120%,#174976,transparent 62%),linear-gradient(115deg,#061730,#092958);
+  color:#fff;border:0;padding:1.65rem 0 1rem
+}
+.online-launch::before{
+  inset:0;background:repeating-radial-gradient(circle at 93% 175%,transparent 0 19px,#ffffff0b 20px 21px);
+  animation:none;transform:none
+}
+.online-launch h2,.online-launch__phone,.online-launch__details a{color:#fff}
+.online-launch h2 em,.online-launch__price strong,.online-launch__label{color:#ffda82}
+.online-launch__label>span:first-child{background:#ffcb50}
+.online-launch__subjects,.online-launch__details,.online-launch__price span{color:#dae7fb;font-size:.85rem}
+.online-launch__price{border-color:#ffffff42}
+.online-launch__price strong{font-size:clamp(2.4rem,4vw,3.6rem)}
+.online-launch__cta,.online-launch__cta:hover{color:#071e40;background:#ffd16a;border-radius:2rem;gap:.5rem}
+.online-launch__cta:hover{background:#ffe19a}
+.online-launch__cta span[aria-hidden]{color:inherit}
+.online-launch__phone{font-size:.82rem}
+.online-launch :focus-visible{outline:3px solid white;outline-offset:4px}
+@media(max-width:1100px){
+  .online-launch__inner{grid-template-columns:1fr auto;gap:1rem}
+  .online-launch__copy{grid-column:1/-1}
+}
+@media(max-width:620px){
+  .online-launch__inner{grid-template-columns:100%;text-align:center;gap:.85rem}
+  .online-launch__label,.online-launch__price{justify-content:center}
+  .online-launch__price{border:0;padding:0}
+  .online-launch__price div{text-align:left}
+  .online-launch__cta{max-width:22rem;margin:auto}
+  .online-launch__details summary{margin:auto;text-align:center;font-size:.78rem}
+}
 </style>
